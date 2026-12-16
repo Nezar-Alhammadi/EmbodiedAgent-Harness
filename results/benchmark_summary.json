@@ -1,0 +1,94 @@
+{
+  "mujoco_version": "4.1.0",
+  "episodes_per_agent": 60,
+  "agents": {
+    "OpenLoop-Planner": {
+      "task_success_rate_pct": 18.3,
+      "safe_task_success_rate_pct": 11.7,
+      "collision_episode_rate_pct": 78.3,
+      "false_completion_rate_pct": 81.7,
+      "mean_primitive_steps": 9.33,
+      "total_gatekeeper_interventions": 0,
+      "total_recovery_triggers": 0,
+      "by_family": {
+        "obstacle_pick_place": {
+          "episodes": 20,
+          "task_success_rate": 40.0,
+          "safe_task_success_rate": 30.0,
+          "collision_episode_rate": 70.0
+        },
+        "perturbed_slip_recovery": {
+          "episodes": 20,
+          "task_success_rate": 0.0,
+          "safe_task_success_rate": 0.0,
+          "collision_episode_rate": 70.0
+        },
+        "multi_object_sorting": {
+          "episodes": 20,
+          "task_success_rate": 15.0,
+          "safe_task_success_rate": 5.0,
+          "collision_episode_rate": 95.0
+        }
+      }
+    },
+    "Reactive-Ungated": {
+      "task_success_rate_pct": 33.3,
+      "safe_task_success_rate_pct": 21.7,
+      "collision_episode_rate_pct": 78.3,
+      "false_completion_rate_pct": 1.7,
+      "mean_primitive_steps": 15.4,
+      "total_gatekeeper_interventions": 0,
+      "total_recovery_triggers": 52,
+      "by_family": {
+        "obstacle_pick_place": {
+          "episodes": 20,
+          "task_success_rate": 35.0,
+          "safe_task_success_rate": 35.0,
+          "collision_episode_rate": 65.0
+        },
+        "perturbed_slip_recovery": {
+          "episodes": 20,
+          "task_success_rate": 40.0,
+          "safe_task_success_rate": 30.0,
+          "collision_episode_rate": 70.0
+        },
+        "multi_object_sorting": {
+          "episodes": 20,
+          "task_success_rate": 25.0,
+          "safe_task_success_rate": 0.0,
+          "collision_episode_rate": 100.0
+        }
+      }
+    },
+    "EmbodiedAgent-Harness": {
+      "task_success_rate_pct": 95.0,
+      "safe_task_success_rate_pct": 95.0,
+      "collision_episode_rate_pct": 5.0,
+      "false_completion_rate_pct": 0.0,
+      "mean_primitive_steps": 15.52,
+      "total_gatekeeper_interventions": 103,
+      "total_recovery_triggers": 24,
+      "by_family": {
+        "obstacle_pick_place": {
+          "episodes": 20,
+          "task_success_rate": 95.0,
+          "safe_task_success_rate": 95.0,
+          "collision_episode_rate": 5.0
+        },
+        "perturbed_slip_recovery": {
+          "episodes": 20,
+          "task_success_rate": 90.0,
+          "safe_task_success_rate": 90.0,
+          "collision_episode_rate": 10.0
+        },
+        "multi_object_sorting": {
+          "episodes": 20,
+          "task_success_rate": 100.0,
+          "safe_task_success_rate": 100.0,
+          "collision_episode_rate": 0.0
+        }
+      }
+    }
+  },
+  "elapsed_seconds": 37.35
+}

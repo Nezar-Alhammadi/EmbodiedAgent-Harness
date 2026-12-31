@@ -1,8 +1,18 @@
 # EmbodiedAgent-Harness
 
+[![MuJoCo](https://img.shields.io/badge/MuJoCo-4.1.0-0F172A?style=flat-square)](https://mujoco.org/)
+[![Rollouts](https://img.shields.io/badge/Benchmark-180%20Rollouts-2563EB?style=flat-square)](#empirical-benchmark-60-episodes--3-execution-paradigms--180-mujoco-rollouts)
+[![Safe Success](https://img.shields.io/badge/Safe%20Task%20Success-95.0%25-10B981?style=flat-square)](#overall-results-resultsbenchmark_summaryjson)
+[![False Claims](https://img.shields.io/badge/False%20Completion%20Claims-0.0%25-10B981?style=flat-square)](#overall-results-resultsbenchmark_summaryjson)
+[![License](https://img.shields.io/badge/License-MIT-64748B?style=flat-square)](LICENSE)
+
 **Closed-Loop Task Planning, Pre-Execution 3D Spatial Safety Gatekeeping, and Contact-Grounded Failure Recovery for Robotic Tabletop Manipulation in MuJoCo 4.1**
 
-![3D MuJoCo Rollout Panels](assets/mujoco_rollout_panels.png)
+<p align="center">
+  <img src="assets/embodied_demo.gif" alt="Live 3D MuJoCo 4.1 Multi-Object Sorting Rollout" width="760" />
+  <br />
+  <em>Live 500 Hz MuJoCo 4.1 rollout of <code>EmbodiedAgent-Harness</code> performing 2-object tabletop sorting around a 3D hazard pillar with deterministic overflight gatekeeping and contact-verified placement (0 collisions).</em>
+</p>
 
 ## Motivation
 
@@ -56,6 +66,8 @@ Evaluated across three deterministic 3D tabletop manipulation task families (`20
 
 ### Overall Results (`results/benchmark_summary.json`)
 
+![Empirical Benchmark Results Across 180 MuJoCo Rollouts](assets/benchmark_results_chart.png)
+
 | Execution Paradigm | Task Success (%) | Safe Task Success (%) | Obstacle Collision Episodes (%) | False Completion Claims (%) | Mean Primitive Steps |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **`OpenLoop-Planner`** *(Static $s_0$ plan)* | 18.3% | 11.7% | 78.3% | 81.7% | 9.33 |
@@ -72,6 +84,10 @@ Evaluated across three deterministic 3D tabletop manipulation task families (`20
 
 *(Note: On 3 severe slip-perturbation / tight-corridor episodes, the dropped block rolled directly adjacent to the obstacle base, causing minor re-grasp contact and keeping `EmbodiedAgent-Harness` at an honest `95.0%` safe success and `5.0%` collision rate rather than an idealized `100%`.)*
 
+### 4-Stage 3D Physics Keyframe Breakdown
+
+![3D MuJoCo Rollout Panels](assets/mujoco_rollout_panels.png)
+
 ---
 
 ## Quick Reproduction
@@ -80,9 +96,10 @@ Evaluated across three deterministic 3D tabletop manipulation task families (`20
 pip install -r requirements.txt
 python -m unittest discover -s tests -v
 python run_benchmark.py
+python generate_visuals.py
 ```
 
-Running `run_benchmark.py` executes all `180` MuJoCo simulations in ~38 seconds on CPU, writes full episode logs to `results/episode_logs.csv` and aggregated metrics to `results/benchmark_summary.json`, and renders the 4-stage 3D rollout figure to `assets/mujoco_rollout_panels.png`.
+Running `run_benchmark.py` executes all `180` MuJoCo simulations in ~38 seconds on CPU, writes full episode logs to `results/episode_logs.csv` and aggregated metrics to `results/benchmark_summary.json`, and renders the 4-stage 3D rollout figure to `assets/mujoco_rollout_panels.png`. Running `generate_visuals.py` regenerates both the live 3D rollout GIF (`assets/embodied_demo.gif`) and the publication benchmark chart (`assets/benchmark_results_chart.png`).
 
 ## Repository Structure
 
@@ -90,6 +107,8 @@ Running `run_benchmark.py` executes all `180` MuJoCo simulations in ~38 seconds 
 EmbodiedAgent-Harness/
 ├── assets/
 │   ├── tabletop_manipulation.xml     # MuJoCo MJCF 3D tabletop manipulation scene
+│   ├── embodied_demo.gif             # Live 500 Hz 3D MuJoCo multi-object sorting demo
+│   ├── benchmark_results_chart.png   # 2-panel empirical benchmark comparison chart
 │   └── mujoco_rollout_panels.png     # Rendered 4-stage 3D physics rollout panels
 ├── embodied_harness/
 │   ├── __init__.py
@@ -101,6 +120,7 @@ EmbodiedAgent-Harness/
 ├── tests/
 │   └── test_harness.py               # Deterministic physics & slip-recovery unit tests
 ├── run_benchmark.py                  # Full benchmark runner & 3D offscreen figure generator
+├── generate_visuals.py               # Animated 3D MuJoCo GIF & benchmark chart generator
 └── requirements.txt
 ```
 

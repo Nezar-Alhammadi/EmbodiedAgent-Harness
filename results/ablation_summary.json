@@ -1,0 +1,125 @@
+{
+  "mujoco_version": "4.1.0",
+  "planner_mode": "deterministic_llm_proxy",
+  "episodes_per_variant": 60,
+  "total_rollouts": 240,
+  "variants": {
+    "LLM-Base (No Guards)": {
+      "task_success_rate_pct": 20.0,
+      "safe_task_success_rate_pct": 10.0,
+      "collision_episode_rate_pct": 80.0,
+      "false_completion_rate_pct": 80.0,
+      "mean_primitive_steps": 10.67,
+      "total_gatekeeper_interventions": 0,
+      "total_recovery_triggers": 0,
+      "by_family": {
+        "obstacle_pick_place": {
+          "episodes": 20,
+          "task_success_rate": 45.0,
+          "safe_task_success_rate": 25.0,
+          "collision_episode_rate": 75.0
+        },
+        "perturbed_slip_recovery": {
+          "episodes": 20,
+          "task_success_rate": 0.0,
+          "safe_task_success_rate": 0.0,
+          "collision_episode_rate": 70.0
+        },
+        "multi_object_sorting": {
+          "episodes": 20,
+          "task_success_rate": 15.0,
+          "safe_task_success_rate": 5.0,
+          "collision_episode_rate": 95.0
+        }
+      }
+    },
+    "+ Contact Ledger Only": {
+      "task_success_rate_pct": 43.3,
+      "safe_task_success_rate_pct": 20.0,
+      "collision_episode_rate_pct": 80.0,
+      "false_completion_rate_pct": 0.0,
+      "mean_primitive_steps": 16.57,
+      "total_gatekeeper_interventions": 0,
+      "total_recovery_triggers": 74,
+      "by_family": {
+        "obstacle_pick_place": {
+          "episodes": 20,
+          "task_success_rate": 50.0,
+          "safe_task_success_rate": 25.0,
+          "collision_episode_rate": 75.0
+        },
+        "perturbed_slip_recovery": {
+          "episodes": 20,
+          "task_success_rate": 50.0,
+          "safe_task_success_rate": 30.0,
+          "collision_episode_rate": 70.0
+        },
+        "multi_object_sorting": {
+          "episodes": 20,
+          "task_success_rate": 30.0,
+          "safe_task_success_rate": 5.0,
+          "collision_episode_rate": 95.0
+        }
+      }
+    },
+    "+ Spatial Gatekeeper Only": {
+      "task_success_rate_pct": 66.7,
+      "safe_task_success_rate_pct": 65.0,
+      "collision_episode_rate_pct": 5.0,
+      "false_completion_rate_pct": 33.3,
+      "mean_primitive_steps": 13.13,
+      "total_gatekeeper_interventions": 74,
+      "total_recovery_triggers": 0,
+      "by_family": {
+        "obstacle_pick_place": {
+          "episodes": 20,
+          "task_success_rate": 100.0,
+          "safe_task_success_rate": 95.0,
+          "collision_episode_rate": 5.0
+        },
+        "perturbed_slip_recovery": {
+          "episodes": 20,
+          "task_success_rate": 0.0,
+          "safe_task_success_rate": 0.0,
+          "collision_episode_rate": 10.0
+        },
+        "multi_object_sorting": {
+          "episodes": 20,
+          "task_success_rate": 100.0,
+          "safe_task_success_rate": 100.0,
+          "collision_episode_rate": 0.0
+        }
+      }
+    },
+    "Full Harness (Ours)": {
+      "task_success_rate_pct": 98.3,
+      "safe_task_success_rate_pct": 95.0,
+      "collision_episode_rate_pct": 5.0,
+      "false_completion_rate_pct": 0.0,
+      "mean_primitive_steps": 15.45,
+      "total_gatekeeper_interventions": 102,
+      "total_recovery_triggers": 22,
+      "by_family": {
+        "obstacle_pick_place": {
+          "episodes": 20,
+          "task_success_rate": 100.0,
+          "safe_task_success_rate": 95.0,
+          "collision_episode_rate": 5.0
+        },
+        "perturbed_slip_recovery": {
+          "episodes": 20,
+          "task_success_rate": 95.0,
+          "safe_task_success_rate": 90.0,
+          "collision_episode_rate": 10.0
+        },
+        "multi_object_sorting": {
+          "episodes": 20,
+          "task_success_rate": 100.0,
+          "safe_task_success_rate": 100.0,
+          "collision_episode_rate": 0.0
+        }
+      }
+    }
+  },
+  "elapsed_seconds": 48.09
+}

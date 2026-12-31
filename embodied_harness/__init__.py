@@ -2,6 +2,11 @@
 
 from .env import TabletopManipulationEnv, EpisodeConfig
 from .agents import OpenLoopPlanner, ReactiveUngatedAgent, EmbodiedAgentHarness
+from .llm_planner import (
+    OpenAICompatibleLLMPlanner,
+    DeterministicLLMPlannerProxy,
+    AblationHarnessAgent,
+)
 
 __all__ = [
     "TabletopManipulationEnv",
@@ -9,4 +14,7 @@ __all__ = [
     "OpenLoopPlanner",
     "ReactiveUngatedAgent",
     "EmbodiedAgentHarness",
+    "OpenAICompatibleLLMPlanner",
+    "DeterministicLLMPlannerProxy",
+    "AblationHarnessAgent",
 ]
